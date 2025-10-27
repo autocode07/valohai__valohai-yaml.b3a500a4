@@ -26,11 +26,6 @@ class ParameterWidget(Item):
 
     @classmethod
     def parse(cls, data: Union['ParameterWidget', dict, str]) -> 'ParameterWidget':
-        if isinstance(data, dict):
-            return cls(
-                type=data['type'],
-                settings=data.get('settings'),
-            )
 
         if isinstance(data, cls):
             return data
