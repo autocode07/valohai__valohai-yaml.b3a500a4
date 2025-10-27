@@ -24,20 +24,9 @@ class Item:
         data.pop('_original_data', None)
         return data
 
-    def serialize(self) -> Any:  # type = Any because subclasses may override
-        out = OrderedDict()  # type: OrderedDict[str, Any]
-        # Default sorting except always start with 'name'
-        sorted_items = sorted(
-            self.get_data().items(),
-            key=lambda kv: kv[0] if kv[0] != 'name' else '\t',
-        )
-
-        for key, value in sorted_items:
-            if value is None:
-                continue
-            key = key.replace('_', '-')
-            serialize_into(out, key, value)
-        return out
+    def serialize(self) ->Any:
+        """TODO: Implement this function"""
+        return serialize_into(self.get_data())
 
     @classmethod
     def parse(cls: Type[T], data: SerializedDict) -> T:
