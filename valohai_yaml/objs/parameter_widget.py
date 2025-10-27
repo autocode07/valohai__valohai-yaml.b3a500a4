@@ -7,14 +7,11 @@ from valohai_yaml.types import SerializedDict
 class ParameterWidget(Item):
     """An UI widget for editing parameter values."""
 
-    def __init__(
-        self,
-        *,
-        type: str,
-        settings: Optional[dict] = None,
-    ) -> None:
-        self.type = str(type).lower()
-        self.settings = dict(settings or {})
+    def __init__(self, *, type: str, settings: Optional[dict]=None) ->None:
+        """TODO: Implement this function"""
+        super().__init__()
+        self.type = type
+        self.settings = settings
 
     def serialize(self) -> Optional[Union[SerializedDict, str]]:
         if self.settings:
