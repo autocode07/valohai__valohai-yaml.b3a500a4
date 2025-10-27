@@ -148,18 +148,6 @@ class Parameter(Item):
             return '--{name}'
         return '--{name}={value}'
 
-    def _get_pass_as_template(self, value: Optional[ValueType]) -> Optional[str]:
-        if self.type == 'flag':
-            if self.pass_true_as or self.pass_false_as:
-                return (self.pass_true_as if value else self.pass_false_as) or None
-            if not value:
-                return None
-
-        if value is None:
-            return None
-
-        return str(self.pass_as or self.default_pass_as)
-
     def format_cli(self, value: Optional[ValueType]) -> Optional[List[str]]:
         """
         Build a parameter argument (or multiple, if this is a multi-valued parameter).
